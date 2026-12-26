@@ -271,6 +271,14 @@ int main(int argc, char **argv)
         m->grab().save(base + "-menu.png");
         m->hide();
         statesSheet().save(base + "-states.png");
+        // combo popup
+        if (auto *combo = mw->centralWidget()->findChild<QComboBox *>()) {
+            combo->showPopup();
+            QApplication::processEvents();
+            if (auto *view = combo->view())
+                view->window()->grab().save(base + "-combo.png");
+            combo->hidePopup();
+        }
         app.quit();
     });
     return app.exec();

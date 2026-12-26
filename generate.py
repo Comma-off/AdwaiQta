@@ -1239,11 +1239,10 @@ frame.top=6
 frame.bottom=6
 frame.left=12
 frame.right=12
-text.margin.top=2
-text.margin.bottom=2
+text.margin.top=1
+text.margin.bottom=1
 text.margin.left=4
 text.margin.right=4
-min_height=+0.4font
 {tc}
 [TitleBar]
 inherits=PanelButtonCommand
