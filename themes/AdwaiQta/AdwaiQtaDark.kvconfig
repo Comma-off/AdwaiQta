@@ -474,6 +474,9 @@ frame.bottom=3
 frame.left=3
 frame.right=3
 
+# Vertical frame+text margin is kept tiny on purpose: Kvantum adds it twice
+# to combo popup rows when an app disables menu-style combo popups (e.g.
+# Prism Launcher). Row height comes from min_height instead.
 [ItemView]
 inherits=PanelButtonCommand
 frame=true
@@ -481,16 +484,16 @@ interior=true
 frame.element=itemview
 interior.element=itemview
 focusFrame=false
-frame.top=3
-frame.bottom=3
+frame.top=1
+frame.bottom=1
 frame.left=3
 frame.right=3
 frame.expansion=12
-text.margin.top=2
-text.margin.bottom=2
+text.margin.top=0
+text.margin.bottom=0
 text.margin.left=4
 text.margin.right=4
-min_height=+0.3font
+min_height=2.1font
 text.normal.color=#ffffff
 text.focus.color=#ffffff
 text.press.color=#ffffff

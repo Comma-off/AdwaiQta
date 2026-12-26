@@ -241,9 +241,24 @@ static QImage statesSheet()
     return img;
 }
 
+// Mimics Prism Launcher's HintOverrideProxyStyle, which turns combo menus off.
+class NoComboPopupStyle : public QProxyStyle
+{
+public:
+    using QProxyStyle::QProxyStyle;
+    int styleHint(StyleHint h, const QStyleOption *o, const QWidget *w, QStyleHintReturn *r) const override
+    {
+        if (h == SH_ComboBox_Popup)
+            return 0;
+        return QProxyStyle::styleHint(h, o, w, r);
+    }
+};
+
 int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
+    if (app.arguments().contains("--no-combo-popup"))
+        QApplication::setStyle(new NoComboPopupStyle(QStyleFactory::create(QApplication::style()->name())));
     QString shot;
     const auto args = app.arguments();
     int i = args.indexOf("--shot");
@@ -275,8 +290,19 @@ int main(int argc, char **argv)
         if (auto *combo = mw->centralWidget()->findChild<QComboBox *>()) {
             combo->showPopup();
             QApplication::processEvents();
+            if (qEnvironmentVariableIsSet("ADWAIQTA_DEBUG"))
+                fprintf(stderr, "font=%s px=%d fmh=%d row0=%d dpr=%.2f\n",
+                        qPrintable(combo->font().family()), combo->font().pixelSize(),
+                        combo->fontMetrics().height(), combo->view()->sizeHintForRow(0),
+                        combo->devicePixelRatioF());
             if (auto *view = combo->view())
                 view->window()->grab().save(base + "-combo.png");
+            combo->hidePopup();
+            // same combo with a plain item delegate, like many apps (e.g. Prism Launcher) use
+            combo->setItemDelegate(new QStyledItemDelegate(combo));
+            combo->showPopup();
+            QApplication::processEvents();
+            combo->view()->window()->grab().save(base + "-combo-delegate.png");
             combo->hidePopup();
         }
         app.quit();
